@@ -65,7 +65,7 @@ export class App {
       `${PAGE_FACTS.address}. Phone ${PAGE_FACTS.phone}.`;
     document.getElementById("pickup-note").textContent = PAGE_FACTS.pickupNote;
     document.getElementById("agents-note").textContent =
-      `The public files carry CORS headers. ${PAGE_FACTS.sharedWithCallers}`;
+      "The public files carry CORS headers, so every site whose agent asks may read them.";
     document.getElementById("network-url").textContent = PAGE_FACTS.networkPath;
     const before = document.createElement("span");
     before.textContent = "Want it brought to your door? ";
