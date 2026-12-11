@@ -1,0 +1,83 @@
+{
+  "brand": "Bandal Market Assistant",
+  "networks": [
+    {
+      "name": "bandal_market",
+      "front_man": "bandal_market_assistant",
+      "hocon": "./bandal_market.network.json",
+      "description": "See what came in at Bandal Market today, reserve it for collection, look up an order code, and ask Dalbit Express what delivery costs.",
+      "tags": [
+        "agentified-website",
+        "local-shop",
+        "pickup"
+      ],
+      "sample_queries": [
+        "What came in today and what is left?",
+        "How much are the strawberries and the butter?",
+        "Reserve two sourdough loaves for me. I'm Mina Park, 010-1234-5678.",
+        "Is order BM-2088 ready?",
+        "How much would delivery to Airport cost for a 2.4 kg order?",
+        "Can you bring it to my door and take a card payment on delivery?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://piaryyoon-ux.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Dalbit Express's agent network, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bandal_market",
+    "front_man": "bandal_market_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f4a2a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bandal_market",
+        "front_man": "bandal_market_assistant",
+        "aliases": [
+          "bandal_market",
+          "bandal_market_assistant"
+        ],
+        "url": "bandal_market"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "check_order",
+      "reserve_order"
+    ]
+  }
+}

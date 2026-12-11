@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bandal_market",
+      "front_man": "bandal_market_assistant",
+      "aliases": [
+        "bandal_market",
+        "bandal_market_assistant"
+      ],
+      "url": "bandal_market"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
